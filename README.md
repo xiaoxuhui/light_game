@@ -1,13 +1,12 @@
 # 光的游戏 · light_game
 
-[![test](https://github.com/xiaoxuhui/light_game/actions/workflows/test.yml/badge.svg)](https://github.com/xiaoxuhui/light_game/actions/workflows/test.yml)
+[打开网页版](https://38.47.238.74/game-hub/games/light/index.html) · [下载游戏大厅 APK](https://38.47.238.74/game-hub/game-hub.apk)
+
+[![test](https://github.com/xiaoxuhui/light_game/actions/workflows/manual-test.yml/badge.svg)](https://github.com/xiaoxuhui/light_game/actions/workflows/manual-test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 一个零运行时依赖、可离线运行的网格光路解谜游戏。
 
-在线试玩：**https://xiaoxuhui.github.io/light_game/**
-
-安卓版：**[下载 APK](https://github.com/xiaoxuhui/light_game/releases/latest)** —— Android 7.0 及以上，2.24 MB，不申请任何权限。
 
 ![游戏画面](doc/screenshots/c03.png)
 
@@ -114,6 +113,10 @@ Ctrl＋左键在画布上将所有可旋转元件一起旋转，Ctrl＋右键删
 
 ## 安卓版
 
+新版请使用上方游戏大厅 APK。
+
+### 历史独立版
+
 从 [Releases](https://github.com/xiaoxuhui/light_game/releases) 下载 APK 直接安装即可，
 首次安装需要在系统里允许「安装未知来源应用」。包内是同一份 Web 代码加一层 WebView 外壳，
 离线可玩，界面与网页版完全一致。当前版本 **v1.2.1**（`versionCode 3`）。
@@ -131,7 +134,7 @@ Ctrl＋左键在画布上将所有可旋转元件一起旋转，Ctrl＋右键删
 | 导出 | WebView 不支持 `Blob` + `<a download>`，安卓端改由原生桥写系统下载目录，提示语为「已保存到…」 |
 | 存档 | 页面跑在 `appassets.androidplatform.net` 的 https 域下，`localStorage` 的 origin 与网页版不同，安卓端存档从零开始 |
 
-出包全程在 GitHub Actions 上云端构建，本地不需要安装 Android SDK。相关命令：
+独立版仅在手动触发 GitHub Actions 时构建，本地不需要安装 Android SDK。相关命令：
 
 ```bash
 npm run sync:android    # 把 index.html / scripts / styles 同步进 android/app/src/main/assets

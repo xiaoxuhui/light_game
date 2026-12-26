@@ -8,22 +8,6 @@ concurrency:
   cancel-in-progress: true
 
 on:
-  push:
-    branches: [main, "feat/**", "feat-*"]
-    paths:
-      - "android/**"
-      - "index.html"
-      - "scripts/**"
-      - "styles/**"
-      - ".github/workflows/android-apk.yml"
-    tags: ["v*"]
-  pull_request:
-    paths:
-      - "android/**"
-      - "index.html"
-      - "scripts/**"
-      - "styles/**"
-      - ".github/workflows/android-apk.yml"
   workflow_dispatch:
 
 jobs:
@@ -133,41 +117,3 @@ jobs:
           name: build-reports
           path: android/app/build/reports/**
           if-no-files-found: ignore
-
-  release:
-    name: 发布 APK 到 Release
-    if: ${{ false }} # 独立 App 发布暂停，改由游戏大厅发行资源
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: 下载构建产物
-        uses: actions/download-artifact@v5
-        with:
-          name: light-game-debug-apk
-          path: apk
-
-      - name: 规范化产物名
-        working-directory: apk
-        run: |
-          VERSION="${GITHUB_REF_NAME#v}"
-          mv app-debug.apk "light-game-android-${VERSION}-debug.apk"
-          ls -l
-
-      - name: 创建 / 更新 Release
-        uses: softprops/action-gh-release@v2
-        with:
-          files: apk/*.apk
-          generate_release_notes: true
-          body: |
-            光的游戏 安卓版（debug 签名）。
-
-            **安装前请在系统设置中允许「安装未知来源应用」。**
-            鸿蒙 4.x 及安卓 7.0 以上设备可直接安装 APK。
-
-            16 关完整可玩，全程离线，不申请任何权限。
-            导出关卡会写入系统「下载」目录，导入走系统文件选择器。
-
-            网页版见 https://xiaoxuhui.github.io/light_game/
-          append_body: false
