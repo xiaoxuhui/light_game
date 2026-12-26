@@ -121,7 +121,7 @@ test("工程门禁文件齐全", () => {
     ".gitattributes",
     "eslint.config.js",
     "playwright.config.js",
-    ".github/workflows/test.yml",
+    ".github/workflows/manual-test.yml",
   ]) {
     assert.ok(exists(file), `缺少文件：${file}`);
   }
@@ -147,7 +147,7 @@ test("本地服务端口与 Playwright 配置一致，且与 conway-life-game �
 });
 
 test("CI 工作流覆盖语法检查、lint、单测与浏览器冒烟", () => {
-  const workflow = readFile(".github/workflows/test.yml");
+  const workflow = readFile(".github/workflows/manual-test.yml");
   for (const step of ["npm run check", "npm run lint", "npm test", "npm run test:browser"]) {
     assert.ok(workflow.includes(step), `CI 应包含步骤：${step}`);
   }
